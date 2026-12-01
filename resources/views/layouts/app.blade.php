@@ -21,13 +21,17 @@
       @foreach($adsIds as $adsId)
       gtag('config', @js($adsId));
       @endforeach
-      @if($waConversion = config('brand.google_ads_whatsapp_conversion'))
-      // WhatsApp bağlantısına her tıklama bir dönüşüm (yeni sekmede açıldığı için sayfa ayrılmadan gönderilir)
-      document.addEventListener('click', function (e) {
-        var link = e.target.closest && e.target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com/"]');
-        if (link) gtag('event', 'conversion', { send_to: @js($waConversion) });
-      }, true);
-      @endif
+      // Tıklama dönüşümleri: WhatsApp ve telefon bağlantıları (header, footer, sayfa içi hepsi)
+      (function () {
+        var wa  = @js(array_values(array_filter([config('brand.google_ads_whatsapp_conversion'), config('brand.google_ads_whatsapp_conversion_2')])));
+        var tel = @js(array_values(array_filter([config('brand.google_ads_phone_conversion_2')])));
+        function fire(list) { list.forEach(function (id) { gtag('event', 'conversion', { send_to: id }); }); }
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest) return;
+          if (e.target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com/"]')) fire(wa);
+          else if (e.target.closest('a[href^="tel:"]')) fire(tel);
+        }, true);
+      })();
     </script>
     @endif
 

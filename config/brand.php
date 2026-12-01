@@ -100,9 +100,11 @@ return [
     'google_ads_conversion'          => env('GOOGLE_ADS_CONVERSION', 'AW-802478007/7PjiCN7nmrcdELev0_4C'),          // LP - Ortodonti - Randevu formu (teşekkür sayfası)
     'google_ads_whatsapp_conversion' => env('GOOGLE_ADS_WHATSAPP_CONVERSION', 'AW-802478007/wk7vCOHnmrcdELev0_4C'), // LP - Ortodonti - WhatsApp (tıklama)
 
-    // İkinci Google Ads hesabı (aynı sayfada ikisi birlikte çalışır)
-    'google_ads_id_2'                => env('GOOGLE_ADS_ID_2', 'AW-18598678234'),
-    'google_ads_conversion_2'        => env('GOOGLE_ADS_CONVERSION_2', 'AW-18598678234/031ACMav4cIdENqdxaRF'),       // Potansiyel müşteri formu gönderimi (teşekkür sayfası, 1 TRY)
+    // İkinci Google Ads hesabı (DentMax · aynı sayfada ikisi birlikte çalışır)
+    'google_ads_id_2'                  => env('GOOGLE_ADS_ID_2', 'AW-18601048603'),
+    'google_ads_conversion_2'          => env('GOOGLE_ADS_CONVERSION_2', 'AW-18601048603/onl3CKuH6sIdEJv01aVF'),          // LP - Form (teşekkür sayfası)
+    'google_ads_whatsapp_conversion_2' => env('GOOGLE_ADS_WHATSAPP_CONVERSION_2', 'AW-18601048603/VVWrCKiH6sIdEJv01aVF'), // LP - WhatsApp (tıklama)
+    'google_ads_phone_conversion_2'    => env('GOOGLE_ADS_PHONE_CONVERSION_2', 'AW-18601048603/2CJBCKWH6sIdEJv01aVF'),    // Ortodonti LP - Phone (tel: tıklaması)
 
     // WhatsApp popup'ında gösterilen kupon kodu
     'coupon_code' => 'KAHRAMAN-26',

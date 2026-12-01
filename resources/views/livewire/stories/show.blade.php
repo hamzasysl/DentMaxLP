@@ -137,20 +137,11 @@
             <div class="mx-auto grid max-w-5xl items-center gap-12 px-5 lg:grid-cols-[1fr_auto] lg:gap-20 lg:px-8">
 
                 <div data-reveal class="max-w-xl">
-                    <p class="flex items-center gap-3 text-[11.5px] font-medium uppercase tracking-[0.3em] text-brand-700"><span class="h-px w-8 bg-[#c9973f]"></span>Klinikten</p>
-                    <h2 class="mt-4 text-[clamp(28px,3.2vw,44px)] leading-[1.12] tracking-[-0.02em] text-main-900"><span class="font-thin">Tedavi Sürecinden</span> <span class="font-light whitespace-nowrap">Bir Seans</span></h2>
-                    <p class="mt-5 text-[15.5px] leading-relaxed text-main-600">{{ is_array($story['title'] ?? null) ? $story['title'][0] : $story['name'] }} tedavi sürecinde kliniğimizde kaydedilen bu kısa videoda, seans sırasında yapılan uygulamayı hekimimizin anlatımıyla izleyebilirsiniz.</p>
+                    <p class="flex items-center gap-3 text-[11.5px] font-medium uppercase tracking-[0.3em] text-brand-700"><span class="h-px w-8 bg-[#c9973f]"></span>Klinik kayıt</p>
+                    <h2 class="mt-4 text-[clamp(28px,3.2vw,44px)] leading-[1.12] tracking-[-0.02em] text-main-900"><span class="font-thin">Tedavi Sürecinden</span> <span class="font-light whitespace-nowrap">Bir Kesit</span></h2>
+                    <p class="mt-5 text-[15.5px] leading-relaxed text-main-600">{{ is_array($story['title'] ?? null) ? $story['title'][0] : $story['name'] }} tedavi sürecinden, kliniğimizde kayda alınan bir seans. Hekimimiz, uygulama sırasında yapılan işlemi kendi anlatımıyla aktarıyor.</p>
 
-                    <dl class="mt-8 flex flex-wrap gap-3">
-                        @foreach(array_filter(['Tarih' => $cv['date'] ?? null, 'Süre' => '28 sn', 'Anlatım' => 'Sesli, altyazılı']) as $label => $value)
-                            <div class="rounded-2xl bg-white px-4 py-3 ring-1 ring-main-200/70">
-                                <dt class="text-[10.5px] uppercase tracking-[0.14em] text-main-400">{{ $label }}</dt>
-                                <dd class="mt-1 text-[14.5px] font-medium text-brand-900">{{ $value }}</dd>
-                            </div>
-                        @endforeach
-                    </dl>
-
-                    <p class="mt-6 text-[12.5px] leading-relaxed text-main-400">Video bilgilendirme amaçlıdır. Her hastanın tedavisi kişiye özel planlanır; size uygun tedaviyi muayene sonrasında hekiminiz belirler.</p>
+                    <p class="mt-8 text-[12.5px] leading-relaxed text-main-400">Bu video bilgilendirme amaçlıdır. Tedavi planı her hasta için ayrı hazırlanır; size uygun yöntem, muayene sonrasında hekiminiz tarafından belirlenir.</p>
                 </div>
 
                 <figure data-reveal style="--d:120ms" class="mx-auto w-full max-w-[340px] lg:w-[360px] lg:max-w-none"
@@ -161,7 +152,7 @@
                                    playsinline preload="none" poster="{{ asset($cv['poster']) }}"
                                    :controls="started"
                                    @play="playing = true; started = true" @pause="playing = false" @ended="playing = false"
-                                   aria-label="Klinikten seans videosu">
+                                   aria-label="Klinik kayıt: tedavi sürecinden bir seans">
                                 <source src="{{ $cvSrc }}" type="video/mp4">
                             </video>
 
@@ -173,8 +164,8 @@
                                     <span class="absolute inset-0 animate-ping rounded-full ring-1 ring-white/30 motion-reduce:animate-none"></span>
                                     <i class="fa-solid fa-play ml-1 text-[22px]"></i>
                                 </span>
-                                <span class="text-[13px] font-medium tracking-wide">Sesli izleyin</span>
-                                <span class="mt-1 text-[11.5px] text-white/60">0:28</span>
+                                <span class="text-[13px] font-medium tracking-wide">Videoyu izleyin</span>
+                                <span class="mt-1 text-[11.5px] text-white/60">Sesli · 0:28</span>
                             </button>
                         </div>
                     </div>

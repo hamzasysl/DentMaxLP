@@ -126,57 +126,6 @@
         </section>
     @endif
 
-    {{-- ============ KLİNİKTEN (dikey seans videosu) ============ --}}
-    @if(!empty($story['clinic_video']))
-        @php
-            $cv = $story['clinic_video'];
-            $cvSrc = asset($cv['src']) . '?v=' . @filemtime(public_path($cv['src']));
-        @endphp
-        <section class="relative isolate overflow-clip bg-ivory py-16 lg:py-24">
-            <div aria-hidden="true" class="absolute -right-40 top-10 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(13,111,74,.10),transparent)]"></div>
-            <div class="mx-auto grid max-w-5xl items-center gap-12 px-5 lg:grid-cols-[1fr_auto] lg:gap-20 lg:px-8">
-
-                <div data-reveal class="max-w-xl">
-                    <p class="flex items-center gap-3 text-[11.5px] font-medium uppercase tracking-[0.3em] text-brand-700"><span class="h-px w-8 bg-[#c9973f]"></span>Klinik kayıt</p>
-                    <h2 class="mt-4 text-[clamp(28px,3.2vw,44px)] leading-[1.12] tracking-[-0.02em] text-main-900"><span class="font-thin">Tedavi Sürecinden</span> <span class="font-light whitespace-nowrap">Bir Kesit</span></h2>
-                    <p class="mt-5 text-[15.5px] leading-relaxed text-main-600">{{ is_array($story['title'] ?? null) ? $story['title'][0] : $story['name'] }} tedavi sürecinden, kliniğimizde kayda alınan bir seans. Hekimimiz, uygulama sırasında yapılan işlemi kendi anlatımıyla aktarıyor.</p>
-
-                    <p class="mt-8 text-[12.5px] leading-relaxed text-main-400">Bu video bilgilendirme amaçlıdır. Tedavi planı her hasta için ayrı hazırlanır; size uygun yöntem, muayene sonrasında hekiminiz tarafından belirlenir.</p>
-                </div>
-
-                <figure data-reveal style="--d:120ms" class="mx-auto w-full max-w-[340px] lg:w-[360px] lg:max-w-none"
-                        x-data="{ playing: false, started: false }">
-                    <div class="relative overflow-hidden rounded-[30px] bg-brand-950 p-1.5 shadow-[0_50px_90px_-45px_rgba(0,38,23,.6)] ring-1 ring-brand-900/20">
-                        <div class="relative aspect-[9/16] overflow-hidden rounded-[24px] bg-brand-950">
-                            <video x-ref="v" class="absolute inset-0 h-full w-full object-cover"
-                                   playsinline preload="none" poster="{{ asset($cv['poster']) }}"
-                                   :controls="started"
-                                   @play="playing = true; started = true" @pause="playing = false" @ended="playing = false"
-                                   aria-label="Klinik kayıt: tedavi sürecinden bir seans">
-                                <source src="{{ $cvSrc }}" type="video/mp4">
-                            </video>
-
-                            {{-- Kapak: oynat butonu --}}
-                            <button type="button" x-show="!started" @click="$refs.v.play()"
-                                    class="group absolute inset-0 flex cursor-pointer flex-col items-center justify-end bg-gradient-to-t from-brand-950/85 via-brand-950/10 to-transparent pb-8 text-white"
-                                    aria-label="Videoyu sesli oynat">
-                                <span class="absolute left-1/2 top-1/2 flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/40 backdrop-blur-md transition duration-300 group-hover:scale-105 group-hover:bg-white/25">
-                                    <span class="absolute inset-0 animate-ping rounded-full ring-1 ring-white/30 motion-reduce:animate-none"></span>
-                                    <i class="fa-solid fa-play ml-1 text-[22px]"></i>
-                                </span>
-                                <span class="text-[13px] font-medium tracking-wide">Videoyu izleyin</span>
-                                <span class="mt-1 text-[11.5px] text-white/60">Sesli · 0:28</span>
-                            </button>
-                        </div>
-                    </div>
-                    <figcaption class="mt-3 flex items-center justify-center gap-2 text-[12px] text-main-400">
-                        <i class="fa-brands fa-instagram text-[13px]"></i> Kahraman Ortodonti · DentMax
-                    </figcaption>
-                </figure>
-            </div>
-        </section>
-    @endif
-
     {{-- ============ SÜREÇ + NOTLAR ============ --}}
     <section class="relative isolate overflow-clip bg-white py-16 lg:py-24">
         @php($hasSide = !empty($story['plan']) || !empty($story['quote']))
@@ -241,6 +190,70 @@
             @endif
         </div>
     </section>
+
+    {{-- ============ KLİNİK KAYIT (dikey seans videosu) ============ --}}
+    @if(!empty($story['clinic_video']))
+        @php($cv = $story['clinic_video'])
+        @php($cvSrc = asset($cv['src']) . '?v=' . filemtime(public_path($cv['src'])))
+        <section class="relative isolate overflow-hidden bg-brand-950 py-16 text-white lg:py-20"
+                 x-data="{ started: false, playing: false, play() { this.$refs.v.play(); } }">
+            {{-- Arka plan: videonun bulanık karesi + koyu yeşil örtü --}}
+            <div aria-hidden="true" class="absolute inset-0 -z-10">
+                <img src="{{ asset($cv['poster']) }}" alt="" loading="lazy" class="h-full w-full scale-125 object-cover opacity-35 blur-3xl">
+                <div class="absolute inset-0 bg-gradient-to-r from-brand-950 via-brand-950/90 to-brand-950/55"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(45%_60%_at_75%_50%,rgba(201,151,63,.12),transparent_70%)]"></div>
+            </div>
+
+            <div class="mx-auto grid max-w-5xl items-center gap-12 px-5 lg:grid-cols-[1fr_300px] lg:gap-20 lg:px-8">
+
+                <div data-reveal class="max-w-lg">
+                    <p class="flex items-center gap-3 text-[11.5px] font-medium uppercase tracking-[0.3em] text-[#e2b979]"><span class="h-px w-8 bg-[#c9973f]"></span>Seans videosu</p>
+                    <h2 class="mt-5 text-[clamp(32px,4vw,56px)] leading-[1.05] tracking-[-0.025em]"><span class="block font-thin">Tedavi Sürecinden</span><span class="block font-light">Bir Kesit</span></h2>
+                    <p class="mt-6 text-[16px] leading-relaxed text-white/70">{{ is_array($story['title'] ?? null) ? $story['title'][0] : $story['name'] }} tedavi sürecinden, kliniğimizde kayda alınan bir seans. Hekimimiz, uygulama sırasında yapılan işlemi kendi anlatımıyla aktarıyor.</p>
+
+                    <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+                        <button type="button" @click="playing ? $refs.v.pause() : play()"
+                                class="group inline-flex cursor-pointer items-center gap-3 rounded-full bg-white py-2 pl-2 pr-6 text-[14px] font-medium text-brand-900 shadow-[0_20px_40px_-20px_rgba(0,0,0,.6)] transition hover:bg-[#f4efe6]">
+                            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-900 text-white transition group-hover:scale-105">
+                                <i class="fa-solid text-[13px]" :class="playing ? 'fa-pause' : 'fa-play ml-0.5'"></i>
+                            </span>
+                            <span x-text="playing ? 'Duraklat' : 'Videoyu izleyin'">Videoyu izleyin</span>
+                        </button>
+                        <span class="flex items-center gap-2 text-[13px] text-white/55"><i class="fa-solid fa-volume-high text-[12px]"></i> Sesli · 0:28</span>
+                    </div>
+
+                    <p class="mt-10 border-t border-white/10 pt-5 text-[12.5px] leading-relaxed text-white/45">Bu video bilgilendirme amaçlıdır. Tedavi planı her hasta için ayrı hazırlanır; size uygun yöntem, muayene sonrasında hekiminiz tarafından belirlenir.</p>
+                </div>
+
+                <figure data-reveal style="--d:120ms" class="mx-auto w-full max-w-[300px]">
+                    <div class="relative rounded-[30px] bg-white/5 p-1.5 shadow-[0_60px_100px_-40px_rgba(0,0,0,.75)] ring-1 ring-white/15 backdrop-blur">
+                        <div class="relative aspect-[9/16] overflow-hidden rounded-[24px] bg-black">
+                            <video x-ref="v" class="absolute inset-0 h-full w-full object-cover"
+                                   playsinline preload="none" poster="{{ asset($cv['poster']) }}"
+                                   :controls="started"
+                                   @play="playing = true; started = true" @pause="playing = false" @ended="playing = false"
+                                   aria-label="Klinik kayıt: tedavi sürecinden bir seans">
+                                <source src="{{ $cvSrc }}" type="video/mp4">
+                            </video>
+
+                            {{-- Kapak: oynat butonu --}}
+                            <button type="button" x-show="!started" @click="play()"
+                                    class="group absolute inset-0 flex cursor-pointer items-center justify-center bg-gradient-to-t from-black/55 via-transparent to-black/10"
+                                    aria-label="Videoyu sesli oynat">
+                                <span class="relative flex h-16 w-16 items-center justify-center rounded-full bg-white/20 text-white ring-1 ring-white/50 backdrop-blur-md transition duration-300 group-hover:scale-105 group-hover:bg-white/30">
+                                    <span class="absolute inset-0 animate-ping rounded-full ring-1 ring-white/30 motion-reduce:animate-none"></span>
+                                    <i class="fa-solid fa-play ml-1 text-[20px]"></i>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    <figcaption class="mt-4 flex items-center justify-center gap-2 text-[12px] text-white/45">
+                        <i class="fa-brands fa-instagram text-[13px]"></i> Kahraman Ortodonti · DentMax
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+    @endif
 
     {{-- ============ GALERİ (varsa) ============ --}}
     @if(!empty($story['photos']['gallery']) || !empty($story['photos']['xray']) || !empty($story['doctor_note']))

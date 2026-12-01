@@ -238,6 +238,10 @@
             {{-- Google Ads dönüşümü: form gönderildi --}}
             <script>window.gtag && gtag('event', 'conversion', { send_to: @js($adsConversion) });</script>
         @endif
+        @if($adsConversion2 = config('brand.google_ads_conversion_2'))
+            {{-- İkinci Ads hesabı: potansiyel müşteri formu gönderimi --}}
+            <script>window.gtag && gtag('event', 'conversion', { send_to: @js($adsConversion2), value: 1.0, currency: 'TRY' });</script>
+        @endif
 
         <script>
             (function () {

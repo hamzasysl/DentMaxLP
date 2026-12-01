@@ -11,14 +11,16 @@
     <!-- End Google Tag Manager -->
     @endif
 
-    @if($adsId = config('brand.google_ads_id'))
+    @if($adsIds = array_values(array_filter([config('brand.google_ads_id'), config('brand.google_ads_id_2')])))
     <!-- Google Ads -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ $adsId }}"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ $adsIds[0] }}"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      @foreach($adsIds as $adsId)
       gtag('config', @js($adsId));
+      @endforeach
       @if($waConversion = config('brand.google_ads_whatsapp_conversion'))
       // WhatsApp bağlantısına her tıklama bir dönüşüm (yeni sekmede açıldığı için sayfa ayrılmadan gönderilir)
       document.addEventListener('click', function (e) {

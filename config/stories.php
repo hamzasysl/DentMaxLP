@@ -49,6 +49,12 @@ return [
             ],
             'video'     => ['src' => 'img/stories/dis-arasi-bosluk-plani/plan.mp4', 'poster' => 'img/stories/dis-arasi-bosluk-plani/plan-poster.jpg'],
             'model'     => 'img/stories/dis-arasi-bosluk-plani/model.bin',
+            // Klinikten seans videosu (Instagram Reels, Ocak 2024 · dikey)
+            'clinic_video' => [
+                'src'    => 'img/stories/dis-arasi-bosluk-plani/klinik.mp4',
+                'poster' => 'img/stories/dis-arasi-bosluk-plani/klinik-poster.jpg',
+                'date'   => 'Ocak 2024',
+            ],
             // Yer tutucu: hekim notu gelince değiştirilecek
             'doctor_note' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
             'timeline' => [

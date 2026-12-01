@@ -208,7 +208,7 @@
 
                 <div data-reveal class="max-w-lg">
                     <p class="flex items-center gap-3 text-[11.5px] font-medium uppercase tracking-[0.3em] text-[#e2b979]"><span class="h-px w-8 bg-[#c9973f]"></span>Seans videosu</p>
-                    <h2 class="mt-5 text-[clamp(32px,4vw,56px)] leading-[1.05] tracking-[-0.025em]"><span class="block font-thin">Tedavi Sürecinden</span><span class="block font-light">Bir Kesit</span></h2>
+                    <h2 class="mt-5 text-[clamp(32px,4vw,56px)] leading-[1.05] tracking-[-0.025em]"><span class="block font-thin">Tedavi Sürecinden</span><span class="block font-light">Bir An</span></h2>
                     <p class="mt-6 text-[16px] leading-relaxed text-white/70">{{ is_array($story['title'] ?? null) ? $story['title'][0] : $story['name'] }} tedavi sürecinden, kliniğimizde kayda alınan bir seans. Hekimimiz, uygulama sırasında yapılan işlemi kendi anlatımıyla aktarıyor.</p>
 
                     <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">

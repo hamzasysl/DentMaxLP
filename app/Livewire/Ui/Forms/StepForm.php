@@ -3,7 +3,6 @@
 namespace App\Livewire\Ui\Forms;
 
 use App\Pipelines\LeadPipeline;
-use App\Rules\RealEmail;
 use App\Rules\RealName;
 use App\Rules\RealPhone;
 use App\Traits\RedirectsToThankYou;
@@ -57,8 +56,7 @@ class StepForm extends Component
             'condition' => $this->step === 2 ? ['required', 'in:' . implode(',', array_keys(self::CONDITIONS))] : [],
             'name'      => $this->step === 3 ? ['required', 'min:2', 'max:50', new RealName()] : [],
             'phone'     => $this->step === 3 ? ['required', 'string', new RealPhone()] : [],
-            'email'     => $this->step === 3 ? ['required', 'email:rfc,strict', 'max:120', new RealEmail()] : [],
-        ];
+                    ];
     }
 
     protected function messages(): array

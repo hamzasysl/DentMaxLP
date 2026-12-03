@@ -78,10 +78,9 @@
                     </div>
                     <div class="mt-5">
                         <livewire:ui.forms.simple-form layout="lead-compact" variant="light"
-                            :email-required="true" :require-consent="true" form-key="hero" />
+                            :require-consent="true" form-key="hero" />
                     </div>
-                    <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-main-100 pt-4 text-[12px] text-main-500">
-                        <span class="inline-flex items-center gap-1.5 font-normal text-[#b07d34]"><i class="fa-solid fa-lock text-[11px] text-[#c9973f]"></i> Bilgileriniz gizli tutulur</span>
+                    <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-main-100 pt-4 text-[12px] text-main-500">
                         <span class="inline-flex items-center gap-1.5"><i class="fa-regular fa-clock text-[11px] text-brand-600"></i> Ortalama 30 dk’da dönüş</span>
                     </div>
                 </div>
@@ -265,7 +264,7 @@
                     <button type="button"
                             @click="Livewire.dispatch('open-book-consultation', { topic: current.title })"
                             class="{{ $btnAccent }} mt-6 cursor-pointer self-start">
-                        Muayene gününe katılın
+                        Randevu talep edin
                         <i class="fa-solid fa-arrow-right text-[11px]"></i>
                     </button>
                     <x-quota-note class="mt-3">Kontenjan dolmadan randevunuzu alın</x-quota-note>
@@ -290,12 +289,11 @@
                 <h2 class="mt-4 text-[34px] leading-[1.1] tracking-[-0.02em] text-white lg:text-[42px]"><span class="block font-thin">Muayene Gününe</span><span class="block font-light whitespace-nowrap">Davetlisiniz</span></h2>
                 <p class="mt-3 text-[14px] leading-relaxed text-white/60">Ekibimiz sizi arayıp uygun saati birlikte belirler.</p>
                 <x-quota-note tone="dark" class="mt-4">Muayene günü için kalan yerler sınırlı</x-quota-note>
-                <p class="mt-5 inline-flex items-center gap-2 text-[13px] text-[#e2b979]"><i class="fa-solid fa-lock text-[11px] text-[#d7a95f]"></i> Bilgileriniz gizli tutulur</p>
             </div>
 
             <div data-reveal style="--d:120ms">
                 <livewire:ui.forms.simple-form layout="lead-band" variant="dark"
-                    :email-required="true" :require-consent="true" form-key="band" />
+                    :require-consent="true" form-key="band" />
             </div>
         </div>
     </section>
@@ -490,8 +488,6 @@
                 <li class="flex items-center gap-2.5"><i class="fa-solid fa-user-doctor text-[14px] text-brand-600"></i> Hekim değerlendirmesi</li>
                 <li class="hidden h-4 w-px bg-main-200 sm:block"></li>
                 <li class="flex items-center gap-2.5"><i class="fa-solid fa-clipboard-check text-[14px] text-brand-600"></i> Size özel tedavi önerisi</li>
-                <li class="hidden h-4 w-px bg-main-200 sm:block"></li>
-                <li class="flex items-center gap-2.5"><i class="fa-solid fa-lock text-[13px] text-brand-600"></i> Bilgileriniz gizli tutulur</li>
             </ul>
         </div>
     </section>
@@ -754,7 +750,7 @@
                         <p class="mt-2 text-[14.5px] text-main-500">Ekibimiz en kısa sürede sizinle iletişime geçecektir.</p>
                         <x-quota-note class="mt-3 mb-6">Kontenjan sınırlı, talebinizi erkenden bırakın</x-quota-note>
                         <livewire:ui.forms.simple-form layout="lead" variant="light"
-                            :email-required="true" :require-consent="true" form-key="faq" submit-label="Hemen iletişime geçin" />
+                            :require-consent="true" form-key="faq" submit-label="Hemen iletişime geçin" />
                     </div>
                 </div>
             </div>

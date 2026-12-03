@@ -30,7 +30,7 @@ class SimpleForm extends Component
     public string $company = '';
 
     // Lead formu: e-posta opsiyonel, KVKK onayı zorunlu, ilgilenilen durum (vaka) seçilebilir
-    public bool $emailRequired = true;
+    public bool $emailRequired = false; // formlarda e-posta sorulmuyor
     public bool $requireConsent = false; // true: KVKK aydınlatma notu gösterilir (onay kutusu yok)
     public string $topic = '';
     public bool $withTopic = true; // false: "ilgilendiğiniz durum" alanı gösterilmez (açılır pencereler)
@@ -71,7 +71,7 @@ class SimpleForm extends Component
         return [
             'name'    => ['required', 'string', 'min:2', 'max:50', new RealName()],
             'phone'   => ['required', 'string', new RealPhone()],
-            'email'   => [$this->emailRequired ? 'required' : 'nullable', 'email:rfc,strict', 'max:120', new RealEmail()],
+            'email'   => ['nullable', 'email:rfc,strict', 'max:120', new RealEmail()],
             'message' => ['nullable', 'string', 'max:1000'],
             'topic'   => ['nullable', 'string', 'max:120'],
         ];

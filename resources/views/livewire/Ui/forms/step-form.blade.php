@@ -129,7 +129,7 @@
                                     <p class="text-[15px] font-light text-main-700">{{ __('forms.consultation.leave-your-details-text') }}</p>
 
                                     <div class="mt-6 grid gap-5 sm:grid-cols-2">
-                                        <div class="sm:col-span-2">
+                                        <div>
                                             <label for="step-name-{{ $this->getId() }}" class="{{ $lbl }}">{{ __('forms.consultation.fields.name') }}</label>
                                             <input id="step-name-{{ $this->getId() }}" type="text" wire:model.blur="name" autocomplete="name"
                                                    placeholder="{{ __('forms.consultation.placeholders.name') }}" class="{{ $input }} @error('name') !border-red-400 @enderror">
@@ -153,13 +153,6 @@
                                             @error('phone') <div class="mt-2 text-sm text-red-600">{{ $message }}</div> @enderror
                                         </div>
 
-                                        <div>
-                                            <label for="step-email-{{ $this->getId() }}" class="{{ $lbl }}">{{ __('forms.consultation.fields.email') }}</label>
-                                            <input id="step-email-{{ $this->getId() }}" type="email" wire:model.blur="email" autocomplete="email" inputmode="email"
-                                                   placeholder="{{ __('forms.consultation.placeholders.email') }}" class="{{ $input }} @error('email') !border-red-400 @enderror">
-                                            @error('email') <div class="mt-2 text-sm text-red-600">{{ $message }}</div> @enderror
-                                        </div>
-
                                         {{-- KVKK aydınlatma notu (onay kutusu yok) --}}
                                         <p class="flex items-start gap-2 text-[12px] leading-relaxed text-main-400 sm:col-span-2">
                                             <i class="fa-solid fa-lock mt-[3px] text-[10px] text-[#c9973f]"></i>
@@ -169,10 +162,6 @@
                                                 ]) !!}
                                             </span>
                                         </p>
-
-                                        <div class="flex items-center gap-2 text-[12px] text-main-500 sm:col-span-2">
-                                            <i class="fa-solid fa-lock text-[12px] text-[#c9973f]"></i> {{ __('forms.consultation.privacy') }}
-                                        </div>
                                     </div>
                                 @endif
                             </div>

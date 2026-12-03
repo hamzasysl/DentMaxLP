@@ -1,8 +1,8 @@
-{{-- Lead formu — açık zemin, minimum alan (ad, telefon, durum, KVKK)
+{{-- Lead formu — yalnızca ad soyad + telefon (ve KVKK aydınlatma notu)
      layout="lead"        : dikey (modal)
      layout="lead-inline" : alanlar tek satırda (sayfa içi teklif kartı)
-     layout="lead-compact": ad + telefon yan yana, durum altta (hero)
-     layout="lead-band"   : koyu bant, alanlar + buton tek satırda (sayfa içi yatay form) --}}
+     layout="lead-compact": ad + telefon yan yana (hero)
+     layout="lead-band"   : koyu bant, ad + telefon + buton tek satırda (yatay form) --}}
 @php
     $inline  = ($layout ?? '') === 'lead-inline';
     $compact = ($layout ?? '') === 'lead-compact';
@@ -29,7 +29,7 @@
         </div>
     @endif
 
-    <div class="{{ $band ? 'grid gap-x-3 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-3 lg:items-start' : ($inline ? 'grid gap-3 sm:grid-cols-2 lg:grid-cols-4' : ($compact ? 'grid gap-3 sm:grid-cols-2' : 'space-y-4')) }}">
+    <div class="{{ $band ? 'grid gap-x-3 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] lg:items-start' : ($inline || $compact ? 'grid gap-3 sm:grid-cols-2' : 'space-y-4') }}">
     {{-- Ad Soyad --}}
     <div>
         <label for="name-{{ $formKey }}" class="{{ $label }}">{{ __('forms.consultation.fields.name') }}</label>
@@ -57,31 +57,8 @@
         @error('phone') <p class="{{ $err }}">{{ $message }}</p> @enderror
     </div>
 
-    {{-- E-posta --}}
-    <div class="{{ $compact && ! $withTopic ? 'sm:col-span-2' : '' }}">
-        <label for="email-{{ $formKey }}" class="{{ $label }}">{{ $emailRequired ? __('forms.consultation.fields.email') : __('forms.consultation.fields.email_optional') }}</label>
-        <input id="email-{{ $formKey }}" type="email" wire:model.blur="email" autocomplete="email" inputmode="email"
-               placeholder="{{ __('forms.consultation.placeholders.email') }}"
-               class="{{ $field }} @error('email') !border-red-400 @enderror">
-        @error('email') <p class="{{ $err }}">{{ $message }}</p> @enderror
-    </div>
-
-    {{-- İlgilenilen durum --}}
-    @if(! $band && $withTopic)
-    <div>
-        <label for="topic-{{ $formKey }}" class="{{ $label }}">{{ __('forms.consultation.fields.topic') }}</label>
-        <x-ui.select wire:model="topic" :options="$topics" id="topic-{{ $formKey }}"
-                     :placeholder="__('forms.consultation.dm-topic-placeholder')" />
-    </div>
-    @endif
-
     @if($band)
-        <div class="flex flex-col gap-3 sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-end">
-            <div class="min-w-0 flex-1">
-                <label for="topic-{{ $formKey }}" class="{{ $label }}">{{ __('forms.consultation.fields.topic') }}</label>
-                <x-ui.select wire:model="topic" :options="$topics" id="topic-{{ $formKey }}"
-                             :placeholder="__('forms.consultation.dm-topic-placeholder')" dark />
-            </div>
+        <div class="sm:col-span-2 lg:col-span-1 lg:pt-[26px]">
             <button type="submit" wire:loading.attr="disabled" wire:target="submit"
                     class="group flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-white px-7 text-[12.5px] font-semibold uppercase tracking-[0.16em] whitespace-nowrap text-brand-900 shadow-[0_14px_30px_-14px_rgba(0,0,0,.6)] transition hover:bg-brand-50 disabled:cursor-wait disabled:opacity-70 lg:w-auto">
                 <span wire:loading.remove wire:target="submit">Hemen gönderin</span>
@@ -118,10 +95,4 @@
 
     </div>
 
-    @unless($inline || $compact || $band)
-        <p class="flex items-center justify-center gap-2 text-[12px] text-main-400">
-            <i class="fa-solid fa-lock text-[11px] text-brand-600"></i>
-            {{ __('forms.consultation.privacy') }}
-        </p>
-    @endunless
 </form>

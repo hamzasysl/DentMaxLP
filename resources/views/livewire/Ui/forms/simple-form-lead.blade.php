@@ -1,7 +1,7 @@
 {{-- Lead formu — yalnızca ad soyad + telefon (ve KVKK aydınlatma notu)
      layout="lead"        : dikey (modal)
      layout="lead-inline" : alanlar tek satırda (sayfa içi teklif kartı)
-     layout="lead-compact": ad + telefon yan yana (hero)
+     layout="lead-compact": ad + telefon alt alta, sıkı aralık (hero, açılır pencereler)
      layout="lead-band"   : koyu bant, ad + telefon + buton tek satırda (yatay form) --}}
 @php
     $inline  = ($layout ?? '') === 'lead-inline';
@@ -29,7 +29,7 @@
         </div>
     @endif
 
-    <div class="{{ $band ? 'grid gap-x-3 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] lg:items-start' : ($inline || $compact ? 'grid gap-3 sm:grid-cols-2' : 'space-y-4') }}">
+    <div class="{{ $band ? 'grid gap-x-3 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] lg:items-start' : ($inline ? 'grid gap-3 sm:grid-cols-2' : ($compact ? 'space-y-3' : 'space-y-4')) }}">
     {{-- Ad Soyad --}}
     <div>
         <label for="name-{{ $formKey }}" class="{{ $label }}">{{ __('forms.consultation.fields.name') }}</label>

@@ -509,8 +509,8 @@
 
             {{-- Sağ: randevu formu --}}
             <div data-reveal style="--d:160ms" class="rounded-[24px] bg-white p-6 shadow-[0_50px_100px_-40px_rgba(0,0,0,.8)] sm:p-8 lg:p-10">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-brand-600">İş çıkışı randevu</p>
-                <p class="mt-2 text-[26px] leading-tight tracking-[-0.02em] text-main-900"><span class="font-light">Hemen</span> <span class="font-semibold">Randevu Al</span></p>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-brand-600">Ücretsiz bilgi formu</p>
+                <p class="mt-2 text-[26px] leading-tight tracking-[-0.02em] text-main-900"><span class="font-light">İş Çıkışı</span> <span class="font-semibold">Randevusu Alın</span></p>
                 <p class="mt-1.5 mb-5 text-[13.5px] leading-relaxed text-main-500">Adınızı ve telefonunuzu bırakın, size uygun saati birlikte belirleyelim.</p>
                 <livewire:ui.forms.simple-form layout="lead-compact" variant="light"
                     :require-consent="true" form-key="mesai" submit-label="Ücretsiz Randevu Al" />

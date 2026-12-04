@@ -488,7 +488,7 @@
             <div class="absolute inset-0 bg-gradient-to-t from-[#00301c] via-[#00301c]/45 to-[#00301c]/15 lg:bg-gradient-to-r lg:from-[#00301c] lg:via-[#00301c]/60 lg:to-[#00301c]/20"></div>
         </div>
 
-        <div class="relative mx-auto grid max-w-site items-center gap-10 px-5 pb-16 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16 lg:px-8 lg:py-20">
+        <div class="relative mx-auto grid max-w-site items-center gap-10 px-5 pb-16 lg:grid-cols-[minmax(0,1fr)_540px] lg:gap-12 lg:px-8 lg:py-20">
             <div class="max-w-[560px]">
                 <p data-reveal class="-mt-6 inline-flex items-center gap-3 text-[11.5px] font-medium uppercase tracking-[0.3em] text-brand-200 lg:mt-0">
                     <i class="fa-solid fa-moon text-[12px] text-[#e2b979]"></i> Mesai sonrası da yanınızdayız
@@ -508,7 +508,7 @@
             </div>
 
             {{-- Sağ: randevu formu --}}
-            <div data-reveal style="--d:160ms" class="rounded-[24px] bg-white p-6 shadow-[0_50px_100px_-40px_rgba(0,0,0,.8)] sm:p-7">
+            <div data-reveal style="--d:160ms" class="rounded-[24px] bg-white p-6 shadow-[0_50px_100px_-40px_rgba(0,0,0,.8)] sm:p-8 lg:p-10">
                 <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-brand-600">İş çıkışı randevu</p>
                 <p class="mt-2 text-[26px] leading-tight tracking-[-0.02em] text-main-900"><span class="font-light">Hemen</span> <span class="font-semibold">Randevu Al</span></p>
                 <p class="mt-1.5 mb-5 text-[13.5px] leading-relaxed text-main-500">Adınızı ve telefonunuzu bırakın, size uygun saati birlikte belirleyelim.</p>

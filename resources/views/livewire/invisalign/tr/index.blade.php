@@ -264,7 +264,7 @@
                     <button type="button"
                             @click="Livewire.dispatch('open-book-consultation', { topic: current.title })"
                             class="{{ $btnAccent }} mt-6 cursor-pointer self-start">
-                        Randevu talep edin
+                        Ücretsiz Randevu Al
                         <i class="fa-solid fa-arrow-right text-[11px]"></i>
                     </button>
                     <x-quota-note class="mt-3">Kontenjan dolmadan randevunuzu alın</x-quota-note>
@@ -488,7 +488,7 @@
             <div class="absolute inset-0 bg-gradient-to-t from-[#00301c] via-[#00301c]/45 to-[#00301c]/15 lg:bg-gradient-to-r lg:from-[#00301c] lg:via-[#00301c]/60 lg:to-[#00301c]/20"></div>
         </div>
 
-        <div class="relative mx-auto max-w-site px-5 pb-16 lg:px-8 lg:py-24">
+        <div class="relative mx-auto grid max-w-site items-center gap-10 px-5 pb-16 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16 lg:px-8 lg:py-20">
             <div class="max-w-[560px]">
                 <p data-reveal class="-mt-6 inline-flex items-center gap-3 text-[11.5px] font-medium uppercase tracking-[0.3em] text-brand-200 lg:mt-0">
                     <i class="fa-solid fa-moon text-[12px] text-[#e2b979]"></i> Mesai sonrası da yanınızdayız
@@ -500,16 +500,20 @@
                     Bakırköy Ataköy Towers’taki kliniğimiz pazartesiden cumartesiye 09:00–19:30 arası açık. İş çıkışı muayene ve kontrol randevunuzu kolayca planlayın.
                 </p>
                 <div data-reveal style="--d:180ms" class="mt-9 flex flex-wrap gap-3">
-                    <button type="button" onclick="Livewire.dispatch('open-book-consultation')"
-                            class="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-[15px] font-medium text-brand-900 shadow-[0_14px_30px_-16px_rgba(0,0,0,.6)] transition hover:bg-brand-50">
-                        <i class="fa-regular fa-calendar-check text-[15px] text-brand-700"></i> Randevu Al
-                    </button>
                     <a href="{{ $blk['maps_link'] }}" target="_blank" rel="noopener"
                        class="inline-flex items-center gap-2.5 rounded-full border border-white/30 px-6 py-3.5 text-[15px] font-medium text-white transition hover:border-white/60 hover:bg-white/5">
                         <i class="fa-solid fa-diamond-turn-right text-[14px] text-[#e2b979]"></i> Yol Tarifi Alın
                     </a>
                 </div>
-                <x-quota-note tone="dark" data-reveal style="--d:220ms" class="mt-4">İş çıkışı saatlerimizde kontenjan sınırlı</x-quota-note>
+            </div>
+
+            {{-- Sağ: randevu formu --}}
+            <div data-reveal style="--d:160ms" class="rounded-[24px] bg-white p-6 shadow-[0_50px_100px_-40px_rgba(0,0,0,.8)] sm:p-7">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-brand-600">İş çıkışı randevu</p>
+                <p class="mt-2 text-[26px] leading-tight tracking-[-0.02em] text-main-900"><span class="font-light">Hemen</span> <span class="font-semibold">Randevu Al</span></p>
+                <p class="mt-1.5 mb-5 text-[13.5px] leading-relaxed text-main-500">Adınızı ve telefonunuzu bırakın, size uygun saati birlikte belirleyelim.</p>
+                <livewire:ui.forms.simple-form layout="lead-compact" variant="light"
+                    :require-consent="true" form-key="mesai" submit-label="Ücretsiz Randevu Al" />
             </div>
         </div>
     </section>
@@ -597,8 +601,7 @@
 
     {{-- ============ 11b. YATAY FORM BANDI 3 ============ --}}
     <x-form-band id="randevu-band-3" form-key="band3" image="img/lp/invisalign/aligner-putting.webp" position="50% 45%"
-        eyebrow="Ücretsiz bilgi formu" title="Hemen <span class='font-semibold'>Randevu Alın</span>"
-        text="Tedavi süreci, süre ve size uygun seçenekler hakkında bilgi almak için formu doldurun; sizi arayalım." />
+        eyebrow="Ücretsiz bilgi formu" title="Hemen <span class='font-semibold'>Randevu Alın</span>" text="" />
 
     {{-- ============ 12. GOOGLE YORUMLARI (kayan, sürüklenebilir kartlar) ============ --}}
     <section id="yorumlar" class="isolate relative overflow-clip bg-white py-16 lg:py-24">

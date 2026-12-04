@@ -80,7 +80,7 @@ return [
         'dm-title'  => 'Hemen Randevu Al',
         'dm-desc'   => 'Bilgilerinizi bırakın, sizi hemen arayalım.',
         'dm-topic-placeholder' => 'Seçiniz (isteğe bağlı)',
-        'dm-submit' => 'Randevu talep edin',
+        'dm-submit' => 'Ücretsiz Randevu Al',
         'dm-kvkk'   => 'Bilgileriniz :link kapsamında yalnızca başvurunuzla ilgili sizinle iletişime geçmek için kullanılır.',
         'dm-kvkk-link' => 'KVKK Aydınlatma Metni',
         'dm-trust'  => 'Ortalama dönüş süresi: mesai saatlerinde 30 dk',

@@ -74,7 +74,7 @@
 
     {{-- KVKK aydınlatma notu (onay kutusu yok: başvuru kişinin kendi talebi) --}}
     @if($requireConsent)
-        <p class="flex items-start gap-2 text-[12px] leading-relaxed {{ $inline ? 'lg:max-w-xl' : '' }} {{ $band ? 'text-white/80' : 'text-main-400' }}">
+        <p class="flex items-start gap-2 text-[12px] leading-relaxed {{ $inline ? 'lg:max-w-xl' : '' }} {{ $band ? 'text-white/90' : 'text-main-400' }}">
             <i class="fa-solid fa-lock mt-[3px] text-[10px] {{ $band ? 'text-[#f0cc8c]' : 'text-[#c9973f]' }}"></i>
             <span>
                 {!! __('forms.consultation.dm-kvkk', [

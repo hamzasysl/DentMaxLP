@@ -179,12 +179,12 @@
                                 @if($step < 3)
                                     <button type="button" wire:click="nextStep"
                                             class="btn-accent inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-6 text-[11.5px] font-semibold uppercase tracking-[0.14em]">
-                                        {{ __('front.global.next') }} <span class="text-white/90">›</span>
+                                        {{ __('front.global.next') }} <span>›</span>
                                     </button>
                                 @else
                                     <button type="button" wire:click="submit" wire:loading.attr="disabled" wire:target="submit"
                                             class="btn-accent inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-6 text-[11.5px] font-semibold uppercase tracking-[0.14em] disabled:cursor-wait disabled:opacity-70">
-                                        <span wire:loading.remove wire:target="submit">Analizimi gönder <span class="text-white/90">→</span></span>
+                                        <span wire:loading.remove wire:target="submit">Analizimi gönder <span>→</span></span>
                                         <span wire:loading wire:target="submit"><i class="fa-solid fa-circle-notch fa-spin text-[11px]"></i> {{ __('forms.consultation.cta.submitting') }}</span>
                                     </button>
                                 @endif

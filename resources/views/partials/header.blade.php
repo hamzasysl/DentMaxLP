@@ -66,11 +66,11 @@
                 <i class="fa-brands fa-whatsapp text-[19px]"></i>
             </a>
 
-            {{-- CTA: Rolex yeşili gradyan (lg altında alttaki sabit bar gösterir) --}}
+            {{-- CTA: altın buton (lg altında alttaki sabit bar gösterir) --}}
             <button type="button" onclick="Livewire.dispatch('open-book-consultation')"
-                    class="btn-accent relative hidden h-10 cursor-pointer items-center gap-2 overflow-hidden rounded-full px-4 text-[12.5px] font-semibold whitespace-nowrap shadow-[0_12px_26px_-10px_rgba(0,38,23,.75)] ring-2 ring-brand-100/80 transition hover:-translate-y-px sm:ml-1 sm:h-11 sm:px-6 sm:text-[14px] sm:ring-4 lg:inline-flex">
-                <i class="fa-regular fa-calendar-check hidden text-[14px] text-[#ecd3a2] sm:inline"></i>
-                Randevu Al
+                    class="btn-accent relative hidden h-10 cursor-pointer items-center gap-2 overflow-hidden rounded-full px-4 text-[12.5px] font-semibold whitespace-nowrap shadow-[0_12px_26px_-12px_rgba(120,80,20,.8)] ring-2 ring-[#f3e2c0]/80 transition hover:-translate-y-px sm:ml-1 sm:h-11 sm:px-6 sm:text-[14px] sm:ring-4 lg:inline-flex">
+                <i class="fa-regular fa-calendar-check hidden text-[14px] text-brand-800 sm:inline"></i>
+                Hemen Randevu Al
             </button>
 
             {{-- Mobil menü düğmesi --}}

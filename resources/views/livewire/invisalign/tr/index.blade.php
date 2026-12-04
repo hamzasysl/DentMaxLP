@@ -70,9 +70,9 @@
                 <div class="relative overflow-hidden rounded-[24px] bg-white p-6 shadow-[0_50px_100px_-40px_rgba(0,0,0,.7)] sm:p-7">
                     <div class="flex items-start justify-between gap-4">
                         <div>
-                            <p class="text-[11px] font-medium uppercase tracking-[0.28em] text-brand-600">{{ __('forms.consultation.dm-kicker') }}</p>
-                            <p class="mt-2 text-[22px] font-light leading-snug tracking-[-0.01em] text-main-900">{{ __('forms.consultation.dm-title') }}</p>
-                            <x-quota-note class="mt-2">Muayene günü kontenjanı sınırlıdır</x-quota-note>
+                            <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-brand-600">{{ __('forms.consultation.dm-kicker') }}</p>
+                            <p class="mt-2 text-[26px] leading-tight tracking-[-0.02em] text-main-900"><span class="font-light">Hemen</span> <span class="font-semibold">Randevu Al</span></p>
+                            <p class="mt-1.5 text-[13.5px] leading-relaxed text-main-500">Adınızı ve telefonunuzu bırakın, sizi arayalım.</p>
                         </div>
                         <span class="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700 sm:inline-flex"><i class="fa-solid fa-tooth text-[15px]"></i></span>
                     </div>
@@ -276,27 +276,9 @@
 
 
     {{-- ============ 6b. YATAY FORM BANDI ============ --}}
-    <section id="randevu-band" class="relative isolate overflow-hidden bg-brand-950">
-        {{-- Arka plan: plak fotoğrafı + çok koyu yeşil perde --}}
-        <img src="{{ asset('img/lp/invisalign/retainer-case.webp') }}" alt="" aria-hidden="true" loading="lazy"
-             class="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_45%]">
-        <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950/[.98] via-brand-950/[.97] to-brand-950/[.95]"></div>
-        <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[radial-gradient(60%_120%_at_0%_0%,rgba(13,111,74,.18),transparent_60%)]"></div>
-
-        <div class="mx-auto grid max-w-site gap-8 px-5 py-12 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:px-8 lg:py-14">
-            <div data-reveal>
-                <p class="flex items-center gap-3 text-[11.5px] font-medium uppercase tracking-[0.32em] text-brand-200"><span class="h-px w-8 bg-brand-300/70"></span>3D tarama · Ortodonti muayenesi</p>
-                <h2 class="mt-4 text-[34px] leading-[1.1] tracking-[-0.02em] text-white lg:text-[42px]"><span class="block font-thin">Muayene Gününe</span><span class="block font-light whitespace-nowrap">Davetlisiniz</span></h2>
-                <p class="mt-3 text-[14px] leading-relaxed text-white/60">Ekibimiz sizi arayıp uygun saati birlikte belirler.</p>
-                <x-quota-note tone="dark" class="mt-4">Muayene günü için kalan yerler sınırlı</x-quota-note>
-            </div>
-
-            <div data-reveal style="--d:120ms">
-                <livewire:ui.forms.simple-form layout="lead-band" variant="dark"
-                    :require-consent="true" form-key="band" />
-            </div>
-        </div>
-    </section>
+    <x-form-band id="randevu-band" form-key="band" image="img/lp/invisalign/smile-closeup.webp" position="50% 30%"
+        eyebrow="Hemen randevu al" title="Ücretsiz <span class='font-semibold'>Bilgi Formu</span>"
+        text="Adınızı ve telefonunuzu bırakın; ekibimiz sizi arayıp sorularınızı yanıtlasın ve size uygun randevu saatini birlikte belirlesin." />
 
     {{-- ============ 6. AVANTAJLAR (ortada fotoğraf, iki yanda özellikler) ============ --}}
     @php
@@ -426,6 +408,11 @@
                  class="h-full w-full rounded-full object-cover object-center">
         </div>
     </section>
+
+    {{-- ============ 7a. YATAY FORM BANDI 2 ============ --}}
+    <x-form-band id="randevu-band-2" form-key="band2" image="img/lp/invisalign/scan-screen.webp" position="50% 35%"
+        eyebrow="3D tarama ile planlama" title="Gülüşünüzü <span class='font-semibold'>Birlikte Planlayalım</span>"
+        text="Bilgilerinizi bırakın; 3D tarama ve ortodonti muayenesi için size en uygun saati birlikte ayarlayalım." submit-label="Randevu Al" />
 
     {{-- ============ 7. KARŞILAŞTIRMA (fildişi) ============ --}}
     <section id="karsilastir" class="isolate relative overflow-clip bg-white py-16 lg:py-24">
@@ -607,6 +594,11 @@
             </div>
         </div>
     </section>
+
+    {{-- ============ 11b. YATAY FORM BANDI 3 ============ --}}
+    <x-form-band id="randevu-band-3" form-key="band3" image="img/lp/invisalign/aligner-putting.webp" position="50% 45%"
+        eyebrow="Ücretsiz bilgi formu" title="Hemen <span class='font-semibold'>Randevu Alın</span>"
+        text="Tedavi süreci, süre ve size uygun seçenekler hakkında bilgi almak için formu doldurun; sizi arayalım." />
 
     {{-- ============ 12. GOOGLE YORUMLARI (kayan, sürüklenebilir kartlar) ============ --}}
     <section id="yorumlar" class="isolate relative overflow-clip bg-white py-16 lg:py-24">

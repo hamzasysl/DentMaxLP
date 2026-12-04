@@ -2,16 +2,16 @@
      layout="lead"        : dikey (modal)
      layout="lead-inline" : alanlar tek satırda (sayfa içi teklif kartı)
      layout="lead-compact": ad + telefon alt alta, sıkı aralık (hero, açılır pencereler)
-     layout="lead-band"   : koyu bant, ad + telefon + buton tek satırda (yatay form) --}}
+     layout="lead-band"   : fotoğraflı bant, beyaz ad + telefon alanları ve altın buton tek satırda (yatay form) --}}
 @php
     $inline  = ($layout ?? '') === 'lead-inline';
     $compact = ($layout ?? '') === 'lead-compact';
     $band    = ($layout ?? '') === 'lead-band';
     $field   = $band
-        ? 'h-10 w-full rounded-lg border border-white/15 bg-white/[0.06] px-3.5 text-[16px] text-white placeholder:text-white/50 transition focus:border-brand-300 focus:outline-none focus:ring-4 focus:ring-brand-300/15'
+        ? 'h-12 w-full rounded-xl border border-white bg-white px-4 text-[16px] text-main-900 placeholder:text-main-400 shadow-[0_12px_30px_-14px_rgba(0,0,0,.5)] transition focus:border-[#e2b979] focus:outline-none focus:ring-4 focus:ring-[#e2b979]/35'
         : 'h-12 w-full rounded-xl border border-main-200 bg-white px-4 text-[15px] text-main-900 placeholder:text-main-300 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10';
-    $label   = $band ? 'mb-1.5 block text-[11px] font-medium uppercase tracking-[0.18em] text-white/55' : ($inline ? 'sr-only' : ($compact ? 'mb-1 block text-[12.5px] font-medium text-main-600' : 'mb-1.5 block text-[13px] font-medium text-main-600'));
-    $err     = $band ? 'mt-1.5 text-[12.5px] text-red-300' : 'mt-1.5 text-[12.5px] text-red-600';
+    $label   = $band ? 'mb-2 block text-[13.5px] font-medium text-white' : ($inline ? 'sr-only' : ($compact ? 'mb-1 block text-[12.5px] font-medium text-main-600' : 'mb-1.5 block text-[13px] font-medium text-main-600'));
+    $err     = $band ? 'mt-1.5 text-[12.5px] font-medium text-[#ffd6d0]' : 'mt-1.5 text-[12.5px] text-red-600';
     $phoneId = 'phone-' . $formKey;
 @endphp
 
@@ -29,7 +29,7 @@
         </div>
     @endif
 
-    <div class="{{ $band ? 'grid gap-x-3 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] lg:items-start' : ($inline ? 'grid gap-3 sm:grid-cols-2' : ($compact ? 'space-y-3' : 'space-y-4')) }}">
+    <div class="{{ $band ? 'grid gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] lg:items-start' : ($inline ? 'grid gap-3 sm:grid-cols-2' : ($compact ? 'space-y-3' : 'space-y-4')) }}">
     {{-- Ad Soyad --}}
     <div>
         <label for="name-{{ $formKey }}" class="{{ $label }}">{{ __('forms.consultation.fields.name') }}</label>
@@ -46,8 +46,8 @@
              data-react-phone
              data-input-id="{{ $phoneId }}"
              data-hidden-target="{{ $phoneId }}_hidden"
-             data-theme="{{ $band ? 'dark' : 'light' }}"
-             data-shell-class="{{ $band ? '' : 'min-h-[48px]' }}"
+             data-theme="light"
+             data-shell-class="{{ $band ? 'min-h-[48px] shadow-[0_12px_30px_-14px_rgba(0,0,0,.5)]' : 'min-h-[48px]' }}"
              data-placeholder="{{ __('forms.consultation.placeholders.phone') }}"
              data-search-placeholder="{{ __('forms.consultation.country_search') }}"
              data-country-label="{{ __('forms.consultation.country_label') }}"
@@ -58,12 +58,13 @@
     </div>
 
     @if($band)
-        <div class="sm:col-span-2 lg:col-span-1 lg:pt-[26px]">
+        <div class="sm:col-span-2 lg:col-span-1">
+            <span class="{{ $label }} hidden lg:block" aria-hidden="true">&nbsp;</span>
             <button type="submit" wire:loading.attr="disabled" wire:target="submit"
-                    class="group flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-white px-7 text-[12.5px] font-semibold uppercase tracking-[0.16em] whitespace-nowrap text-brand-900 shadow-[0_14px_30px_-14px_rgba(0,0,0,.6)] transition hover:bg-brand-50 disabled:cursor-wait disabled:opacity-70 lg:w-auto">
-                <span wire:loading.remove wire:target="submit">Hemen gönderin</span>
+                    class="group flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-gradient-to-b from-[#e8c07c] to-[#c9973f] px-8 text-[13px] font-semibold uppercase tracking-[0.14em] whitespace-nowrap text-brand-950 shadow-[0_16px_34px_-14px_rgba(0,0,0,.6)] ring-1 ring-white/40 transition hover:from-[#f0cc8c] hover:to-[#d4a24c] disabled:cursor-wait disabled:opacity-70 lg:w-auto">
+                <span wire:loading.remove wire:target="submit">{{ $submitLabel ?: 'Hemen Randevu Al' }}</span>
                 <span wire:loading wire:target="submit">{{ __('forms.consultation.cta.submitting') }}</span>
-                <i wire:loading.remove wire:target="submit" class="fa-solid fa-arrow-right text-[11px] transition group-hover:translate-x-0.5"></i>
+                <i wire:loading.remove wire:target="submit" class="fa-solid fa-arrow-right text-[12px] transition group-hover:translate-x-0.5"></i>
             </button>
         </div>
     @endif
@@ -73,11 +74,11 @@
 
     {{-- KVKK aydınlatma notu (onay kutusu yok: başvuru kişinin kendi talebi) --}}
     @if($requireConsent)
-        <p class="flex items-start gap-2 text-[12px] leading-relaxed {{ $inline ? 'lg:max-w-xl' : '' }} {{ $band ? 'text-white/50' : 'text-main-400' }}">
-            <i class="fa-solid fa-lock mt-[3px] text-[10px] {{ $band ? 'text-[#e2b979]' : 'text-[#c9973f]' }}"></i>
+        <p class="flex items-start gap-2 text-[12px] leading-relaxed {{ $inline ? 'lg:max-w-xl' : '' }} {{ $band ? 'text-white/80' : 'text-main-400' }}">
+            <i class="fa-solid fa-lock mt-[3px] text-[10px] {{ $band ? 'text-[#f0cc8c]' : 'text-[#c9973f]' }}"></i>
             <span>
                 {!! __('forms.consultation.dm-kvkk', [
-                    'link' => '<a href="#kvkk" class="font-medium ' . ($band ? 'text-white/80' : 'text-brand-700 hover:text-brand-800') . ' underline underline-offset-2">' . e(__('forms.consultation.dm-kvkk-link')) . '</a>',
+                    'link' => '<a href="#kvkk" class="font-semibold ' . ($band ? 'text-white' : 'text-brand-700 hover:text-brand-800') . ' underline underline-offset-2">' . e(__('forms.consultation.dm-kvkk-link')) . '</a>',
                 ]) !!}
             </span>
         </p>

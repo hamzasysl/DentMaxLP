@@ -76,8 +76,8 @@ return [
         ],
 
         // Lead formu (layout=lead)
-        'dm-kicker' => '3D Tarama & Ortodonti',
-        'dm-title'  => 'Muayene gününe davetlisiniz',
+        'dm-kicker' => 'Ücretsiz bilgi formu',
+        'dm-title'  => 'Hemen Randevu Al',
         'dm-desc'   => 'Bilgilerinizi bırakın, sizi hemen arayalım.',
         'dm-topic-placeholder' => 'Seçiniz (isteğe bağlı)',
         'dm-submit' => 'Randevu talep edin',
